@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nvb"
+version = "0.1.0"
+description = "Experimenteller dynamischer Neuronengraph ohne feste Layer"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+nvb = "main:main"
+
+[project.optional-dependencies]
+# MiniGrid ist nur eine optionale Aussenwelt. Der NVB-Lernkern selbst hat
+# weiterhin keine fremde KI- oder Trainingsabhaengigkeit.
+minigrid = ["minigrid"]
+
+[tool.setuptools.packages.find]
+include = ["nvb*"]
+
+[tool.setuptools]
+py-modules = ["main"]
